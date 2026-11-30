@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2620">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<title>Nuestro Adviento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Concepto: noche de pino con 24 puertas de papel de regalo en orden desordenado; cada sorpresa se abre como una carta. Un solo look oscuro, deliberado. */
+:root {
+  --noche: #0e2620;
+  --pino: #163a30;
+  --pino-2: #1f4a3d;
+  --oro: #e8b95a;
+  --nieve: #f4efe4;
+  --nieve-tenue: #b9c7bd;
+  --papel: #f7f0e0;
+  --tinta: #2b2420;
+  --rojo: #b9352c;
+  --ocre: #cf9a3a;
+  --salvia: #5f8a71;
+  --vino: #7b2d3c;
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mano: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  background: radial-gradient(120% 80% at 50% -10%, var(--pino-2) 0%, var(--noche) 60%) fixed, var(--noche);
+  color: var(--nieve);
+  font-family: var(--texto);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+#nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+header { display: flex; flex-direction: column; gap: 6px; }
+.para { font-family: var(--mano); font-size: 1.6rem; color: var(--oro); line-height: 1; }
+h1 {
+  font-family: var(--display); font-weight: 800;
+  font-size: clamp(2.3rem, 9vw, 3.6rem); line-height: .95; letter-spacing: -.02em;
+  margin: 0; text-wrap: balance;
+}
+.estado {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline;
+  color: var(--nieve-tenue); font-size: .95rem;
+}
+.estado strong { color: var(--nieve); font-variant-numeric: tabular-nums; }
+.chip {
+  font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--oro) 55%, transparent); color: var(--oro);
+  border-radius: 999px; padding: 3px 10px;
+}
+
+.grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+}
+@media (min-width: 620px) { .grid { grid-template-columns: repeat(5, 1fr); gap: 14px; } }
+
+.puerta {
+  position: relative; aspect-ratio: 1 / 1.05; max-width: 100%;
+  perspective: 700px; border: 0; padding: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit;
+}
+.puerta:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; border-radius: 10px; }
+.hueco {
+  position: absolute; inset: 0; border-radius: 10px;
+  background: color-mix(in srgb, var(--noche) 70%, black);
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.55);
+  display: grid; place-items: center; font-size: 2.4rem;
+}
+.hoja {
+  position: absolute; inset: 0; border-radius: 10px;
+  transform-origin: left center; transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.3,.7,.2,1);
+  background: var(--c, var(--rojo));
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255,255,255,.13) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 65%, rgba(255,255,255,.10) 0 2px, transparent 3px);
+  background-size: 22px 22px, 26px 26px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08);
+  display: flex; flex-direction: column; justify-content: space-between; padding: 12px 13px;
+  backface-visibility: hidden;
+}
+.num {
+  font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 13vw, 3.4rem);
+  line-height: 1; color: var(--nieve); text-shadow: 0 2px 0 rgba(0,0,0,.18);
+  font-variant-numeric: tabular-nums;
+}
+.puerta.juntos .hoja {
+  background: linear-gradient(145deg, #f0cd7a, var(--oro) 45%, #b98a33);
+  background-image: linear-gradient(145deg, #f0cd7a, var(--oro) 45%, #b98a33);
+}
+.puerta.juntos .sem { color: var(--noche); }
+.puerta.juntos .num { color: var(--noche); text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+.puerta.juntos .pomo { background: var(--rojo); }
+.corazon { position: absolute; left: 12px; bottom: 9px; font-size: 1rem; color: var(--rojo); line-height: 1; }
+.cab { display: flex; flex-direction: column; gap: 4px; }
+.sem { color: var(--nieve); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; opacity: .85; }
+.pomo { align-self: flex-end; width: 9px; height: 9px; border-radius: 50%; background: var(--oro); box-shadow: 0 1px 0 rgba(0,0,0,.3); }
+.candado { position: absolute; right: 12px; top: 10px; font-size: .95rem; opacity: .7; }
+
+.puerta.cerrada .hoja { filter: saturate(.55) brightness(.72); }
+.puerta.hoy .hoja { animation: latido 2.2s ease-in-out infinite; box-shadow: 0 0 0 2px var(--oro), 0 0 22px color-mix(in srgb, var(--oro) 55%, transparent); }
+.puerta.abierta .hoja { transform: rotateY(-108deg); }
+@keyframes latido { 0%,100% { transform: rotateY(0) scale(1); } 50% { transform: rotateY(-8deg) scale(1.03); } }
+
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; color: var(--nieve-tenue); }
+.leyenda span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.l-hoy::before { background: var(--oro); }
+.l-ab::before { background: color-mix(in srgb, var(--noche) 70%, black); outline: 1px solid var(--pino-2); }
+.l-ce::before { background: var(--rojo); filter: saturate(.55) brightness(.72); }
+.l-ju::before { background: linear-gradient(145deg, #f0cd7a, #b98a33); }
+
+/* Aviso */
+.aviso {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+  transform: translate(-50%, 20px); opacity: 0; transition: all .3s ease;
+  background: var(--papel); color: var(--tinta); font-weight: 500;
+  padding: 10px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  max-width: calc(100% - 32px); text-align: center; pointer-events: none;
+}
+.aviso.ver { opacity: 1; transform: translate(-50%, 0); }
+
+/* Carta */
+.velo {
+  position: fixed; inset: 0; z-index: 20; background: rgba(5,18,14,.72); backdrop-filter: blur(3px);
+  display: grid; place-items: center;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.carta {
+  position: relative; width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto;
+  background: var(--papel); color: var(--tinta); border-radius: 14px;
+  padding: 26px 22px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  animation: entra .5s cubic-bezier(.2,.8,.2,1);
+  display: flex; flex-direction: column; gap: 14px;
+}
+@keyframes entra { from { transform: translateY(30px) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.carta .dia {
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--rojo);
+}
+.carta h2 { font-family: var(--display); font-weight: 800; font-size: 1.75rem; line-height: 1.05; margin: 0; text-wrap: balance; }
+.carta .msg { font-family: var(--mano); font-size: 1.55rem; line-height: 1.25; white-space: pre-line; }
+.carta img { border-radius: 8px; width: 100%; display: block; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.carta .pie { font-family: var(--mano); font-size: 1.35rem; color: var(--rojo); text-align: right; }
+.cerrar {
+  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+  border: 0; background: rgba(43,36,32,.08); color: var(--tinta); font-size: 1.2rem; cursor: pointer;
+}
+.cerrar:focus-visible, .boton:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--tinta); color: var(--papel); text-decoration: none; font-weight: 700;
+  padding: 12px 16px; border-radius: 10px; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+}
+.vale {
+  border: 2px dashed var(--rojo); border-radius: 12px; padding: 16px; text-align: center;
+  background: color-mix(in srgb, var(--rojo) 6%, var(--papel));
+  display: flex; flex-direction: column; gap: 4px;
+}
+.vale .tit { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--rojo); }
+.vale .que { font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1.15; }
+.vale .cond { font-size: .82rem; opacity: .75; }
+.pendiente { font-style: italic; opacity: .7; }
+.clave { display: flex; flex-direction: column; gap: 6px; }
+.clave label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--rojo); }
+.clave .fila { display: flex; gap: 8px; }
+.clave input {
+  flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px;
+  border: 2px solid color-mix(in srgb, var(--tinta) 25%, transparent); background: #fffaf0; color: var(--tinta);
+}
+.clave input:focus-visible { outline: 3px solid var(--rojo); outline-offset: 1px; }
+.clave .error { margin: 0; color: var(--rojo); font-weight: 500; }
+
+footer { color: var(--nieve-tenue); font-size: .8rem; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hoja { transition: none; }
+  .puerta.hoy .hoja { animation: none; }
+  .carta { animation: none; }
+  #nieve { display: none; }
+}
+</style>
+
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="para" id="para">Para ti, Abril</div>
+    <h1>Nuestro Adviento</h1>
+    <div class="estado" id="estado"></div>
+  </header>
+
+  <div class="grid" id="grid" aria-label="Puertas del calendario"></div>
+
+  <div class="leyenda" aria-hidden="true">
+    <span class="l-hoy">Toca hoy</span>
+    <span class="l-ab">Ya abierta (puedes volver a verla)</span>
+    <span class="l-ce">Todavía no</span>
+    <span class="l-ju">Días juntos</span>
+  </div>
+
+  <footer>10 puertas entre el 1 y el 24 de diciembre.</footer>
+</div>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<div class="velo" id="velo" hidden>
+  <div class="carta" id="carta" role="dialog" aria-modal="true" aria-labelledby="carta-tit"></div>
+</div>
+
+<script>
+/* ======================= CONTENIDO ======================= */
+const CONFIG = {
+  para: "Para ti, Abril",
+  firma: "Rulo",
+  anio: 2026,
+  zona: "Europe/Madrid",
+  puertas: [1, 3, 5, 7, 8, 9, 12, 16, 21, 24],
+  juntos: [3, 5, 7, 8, 9],
+};
+
+/* Tipos: mensaje · foto · cancion · vale · reto · pista
+   Campos: titulo, texto, img, enlace, textoEnlace, vale:{que, cond} */
+const DIAS = {
+  1: {
+    tipo: "vale",
+    titulo: "Empieza la cuenta atrás",
+    texto: "Este diciembre tiene 10 puertas. Algunas son doradas: esas son los días que estamos juntos y traen cosas que se pueden tocar.\n\nHoy empiezo por lo fácil: te amo. Y no se vale abrir puertas antes de tiempo 😉",
+    vale: { que: "Un chocolate caliente y achuchones", cond: "Canjeable en cuanto estemos juntos (¿este viernes?)" },
+  },
+  3: {
+    tipo: "pista",
+    titulo: "Por fin estoy aquí",
+    clave: "estrecho",
+    texto: "Primera puerta dorada, y la has abierto conmigo al lado.\n\nBusca en el bolsillo pequeño de mi mochila: la Instax con carretes nuevos. Es para Tánger. Cada foto sale al momento y no hay segunda oportunidad, así que elige bien qué guardamos.",
+  },
+  5: {
+    tipo: "vale",
+    titulo: "Rumbo a Tánger",
+    texto: "Hoy cruzamos el Estrecho. Después de tanto viaje, esta noche te toca relajarte.",
+    vale: { que: "Un masaje hecho por mí", cond: "Esta noche en el hotel. Sin prisa y sin límite de tiempo" },
+  },
+  7: {
+    tipo: "pista",
+    titulo: "Algo escrito a mano",
+    texto: "Esta no está en la pantalla. Mira debajo de tu almohada del hotel.",
+  },
+  8: {
+    tipo: "vale",
+    titulo: "Último paseo por la Medina",
+    texto: "Antes de volver, una vuelta por el zoco. Lleva la cámara, que seguro que quedan fotos.",
+    vale: { que: "Lo que elijas en el zoco", cond: "Tú eliges, yo regateo" },
+  },
+  9: {
+    tipo: "pista",
+    titulo: "Para cuando me eches de menos",
+    texto: "Hoy me voy y esto se queda contigo. Mira en mi lado del armario.\n\nSon sobres que pone «Ábrelo cuando…». Cada uno dice cuándo. No hagas trampas.",
+  },
+  12: {
+    tipo: "mensaje",
+    titulo: "Sábado. Atenta al timbre",
+    texto: "Hoy cenamos juntos aunque estemos lejos.\n\nA las 21:00 te va a llegar algo a casa. Cuando llegue, me llamas por videollamada y cenamos a la vez.",
+  },
+  16: {
+    tipo: "mensaje",
+    titulo: "Correo de verdad",
+    texto: "Hace unos días te mandé algo por correo. Del de sello y buzón, con una foto nuestra dentro.\n\nSi todavía no ha llegado, mira el buzón estos días.",
+  },
+  21: {
+    tipo: "vale",
+    titulo: "El próximo viaje",
+    texto: "Tánger ha estado muy bien, pero hay que ponerle fecha al siguiente.",
+    vale: { que: "Un viaje juntos. Tú eliges el destino", cond: "Yo me encargo de organizarlo" },
+  },
+  // 24: carta final + fotos reveladas + audio (pendiente)
+};
+/* ========================================================= */
+
+const COLORES = ["var(--rojo)", "var(--salvia)", "var(--ocre)", "var(--vino)"];
+const ORDEN = CONFIG.puertas;
+const SEMANA = ["dom","lun","mar","mié","jue","vie","sáb"];
+const ICONOS = { mensaje:"💌", foto:"📸", cancion:"🎵", vale:"🎟️", reto:"🧩", pista:"🗺️" };
+const CLAVE = "adviento-abiertas-" + CONFIG.anio;
+
+function hoyLocal() {
+  const s = new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.zona, year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+  const [y, m, d] = s.split("-").map(Number);
+  return { y, m, d };
+}
+const VISTA_PREVIA = location.hash === "#vista-previa";
+
+function desbloqueado(dia) {
+  if (VISTA_PREVIA) return true;
+  const { y, m, d } = hoyLocal();
+  if (y > CONFIG.anio) return true;
+  if (y < CONFIG.anio || m < 12) return false;
+  return d >= dia;
+}
+function esHoy(dia) {
+  const { y, m, d } = hoyLocal();
+  return y === CONFIG.anio && m === 12 && d === dia;
+}
+function faltan(dia) {
+  const { y, m, d } = hoyLocal();
+  const hoy = Date.UTC(y, m - 1, d);
+  const obj = Date.UTC(CONFIG.anio, 11, dia);
+  return Math.round((obj - hoy) / 86400000);
+}
+
+function leerAbiertas() {
+  try { return new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); } catch { return new Set(); }
+}
+function guardarAbiertas(set) {
+  try { localStorage.setItem(CLAVE, JSON.stringify([...set])); } catch {}
+}
+let abiertas = leerAbiertas();
+
+function pintarEstado() {
+  const el = document.getElementById("estado");
+  const n = faltan(25);
+  let txt;
+  const f1 = faltan(1);
+  if (f1 > 0) txt = f1 === 1 ? `Empieza <strong>mañana</strong>` : `Empieza en <strong>${f1} días</strong>`;
+  else if (n > 0) txt = `Faltan <strong>${n}</strong> ${n === 1 ? "día" : "días"} para Navidad`;
+  else txt = `¡Feliz Navidad! 🎄`;
+  const abiertasN = [...abiertas].filter(d => ORDEN.includes(d)).length;
+  el.innerHTML = `<span>${txt}</span><span class="chip">${abiertasN}/${ORDEN.length} abiertas</span>`;
+  document.getElementById("para").textContent = CONFIG.para;
+}
+
+function pintarGrid() {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  ORDEN.forEach((dia, i) => {
+    const libre = desbloqueado(dia);
+    const yaAbierta = abiertas.has(dia) && libre;
+    const b = document.createElement("button");
+    b.className = "puerta " + (yaAbierta ? "abierta" : libre ? "hoy" : "cerrada") + (CONFIG.juntos.includes(dia) ? " juntos" : "");
+    b.setAttribute("aria-label", `Día ${dia}` + (yaAbierta ? ", abierta" : libre ? ", lista para abrir" : ", todavía bloqueada"));
+    b.dataset.dia = dia;
+    const contenido = DIAS[dia];
+    b.innerHTML = `
+      <div class="hueco" aria-hidden="true">${contenido ? (ICONOS[contenido.tipo] || "🎁") : "🎁"}</div>
+      <div class="hoja" style="--c:${COLORES[i % COLORES.length]}">
+        <span class="cab"><span class="num">${dia}</span><span class="sem">${SEMANA[new Date(Date.UTC(CONFIG.anio, 11, dia)).getUTCDay()]} · dic</span></span>
+        <span class="pomo"></span>
+        ${CONFIG.juntos.includes(dia) ? '<span class="corazon" aria-hidden="true">♥</span>' : ""}
+        ${libre ? "" : '<span class="candado" aria-hidden="true">🔒</span>'}
+      </div>`;
+    b.addEventListener("click", () => tocar(dia, b));
+    grid.appendChild(b);
+  });
+}
+
+let avisoT;
+function avisar(t) {
+  const a = document.getElementById("aviso");
+  a.textContent = t; a.classList.add("ver");
+  clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove("ver"), 2400);
+}
+
+function normal(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, ""); }
+
+function pedirClave(dia, boton) {
+  const carta = document.getElementById("carta");
+  carta.innerHTML = `<button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
+    <span class="dia">${dia} de diciembre</span>
+    <h2 id="carta-tit">Esta puerta se abre conmigo</h2>
+    <div class="msg">Espera a que llegue y pídeme la contraseña.</div>
+    <form class="clave" id="form-clave" autocomplete="off">
+      <label for="campo-clave">Contraseña</label>
+      <div class="fila"><input id="campo-clave" type="text" autocapitalize="off" spellcheck="false"><button class="boton" type="submit">Abrir</button></div>
+      <p class="error" id="error-clave" hidden>Esa no es. Pregúntale a ${esc(CONFIG.firma)}.</p>
+    </form>`;
+  document.getElementById("velo").hidden = false;
+  document.getElementById("cerrar").addEventListener("click", cerrarCarta);
+  document.getElementById("form-clave").addEventListener("submit", e => {
+    e.preventDefault();
+    if (normal(document.getElementById("campo-clave").value) === normal(DIAS[dia].clave)) {
+      cerrarCarta();
+      abrirPuerta(dia, boton);
+    } else {
+      document.getElementById("error-clave").hidden = false;
+    }
+  });
+  document.getElementById("campo-clave").focus();
+}
+
+function abrirPuerta(dia, boton) {
+  abiertas.add(dia); guardarAbiertas(abiertas);
+  boton.classList.remove("hoy"); boton.classList.add("abierta");
+  pintarEstado();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => abrirCarta(dia), reduce ? 0 : 650);
+}
+
+function tocar(dia, boton) {
+  if (!desbloqueado(dia)) {
+    const n = faltan(dia);
+    avisar(n === 1 ? "¡Paciencia! Esta se abre mañana 🎄" : `¡Paciencia! Faltan ${n} días para esta 🎄`);
+    return;
+  }
+  if (!abiertas.has(dia) && DIAS[dia] && DIAS[dia].clave && !VISTA_PREVIA) {
+    pedirClave(dia, boton);
+    return;
+  }
+  if (!abiertas.has(dia)) {
+    abiertas.add(dia); guardarAbiertas(abiertas);
+    boton.classList.remove("hoy"); boton.classList.add("abierta");
+    pintarEstado();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => abrirCarta(dia), reduce ? 0 : 650);
+  } else {
+    abrirCarta(dia);
+  }
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+
+function abrirCarta(dia) {
+  const c = DIAS[dia];
+  const carta = document.getElementById("carta");
+  let cuerpo;
+  if (!c) {
+    cuerpo = `<h2 id="carta-tit">Sorpresa en camino</h2><p class="pendiente">Esta puerta todavía se está envolviendo. Vuelve a mirar en un rato 🎁</p>`;
+  } else {
+    cuerpo = `<h2 id="carta-tit">${esc(c.titulo || "")}</h2>`;
+    if (c.img) cuerpo += `<img src="${esc(c.img)}" alt="${esc(c.titulo || "Foto")}">`;
+    if (c.texto) cuerpo += `<div class="msg">${esc(c.texto)}</div>`;
+    if (c.vale) cuerpo += `<div class="vale"><span class="tit">Vale por</span><span class="que">${esc(c.vale.que)}</span>${c.vale.cond ? `<span class="cond">${esc(c.vale.cond)}</span>` : ""}</div>`;
+    if (c.enlace) cuerpo += `<a class="boton" href="${esc(c.enlace)}" target="_blank" rel="noopener">${esc(c.textoEnlace || (c.tipo === "cancion" ? "▶ Escuchar" : "Abrir"))}</a>`;
+    cuerpo += `<div class="pie">— ${esc(CONFIG.firma)}</div>`;
+  }
+  carta.innerHTML = `<button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button><span class="dia">${dia} de diciembre</span>${cuerpo}`;
+  document.getElementById("velo").hidden = false;
+  document.getElementById("cerrar").addEventListener("click", cerrarCarta);
+  document.getElementById("cerrar").focus();
+}
+function cerrarCarta() { document.getElementById("velo").hidden = true; }
+document.getElementById("velo").addEventListener("click", e => { if (e.target.id === "velo") cerrarCarta(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarCarta(); });
+
+function render() { pintarEstado(); pintarGrid(); }
+render();
+window.addEventListener("hashchange", () => location.reload());
+// Si la pestaña se queda abierta y cambia el día, refresca
+let ultimoDia = hoyLocal().d;
+setInterval(() => { const d = hoyLocal().d; if (d !== ultimoDia) { ultimoDia = d; render(); } }, 60000);
+
+/* Nieve suave */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.getElementById("nieve"), ctx = cv.getContext("2d");
+  let W, H, copos = [];
+  function size() {
+    const r = devicePixelRatio || 1;
+    W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    const n = Math.round(Math.min(90, W * H / 9000));
+    copos = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 2, v: .25 + Math.random() * .7, o: Math.random() * 6 }));
+  }
+  size(); addEventListener("resize", size);
+  (function tick(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(244,239,228,.75)";
+    for (const c of copos) {
+      c.y += c.v; c.x += Math.sin(t / 1600 + c.o) * .3;
+      if (c.y > H + 4) { c.y = -4; c.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })(0);
+})();
+</script>
+</body>
+</html>
