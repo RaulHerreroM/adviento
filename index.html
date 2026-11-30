@@ -33,6 +33,10 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
 html, body { min-height: 100%; }
 body {
   background: radial-gradient(120% 80% at 50% -10%, var(--pino-2) 0%, var(--noche) 60%) fixed, var(--noche);
@@ -296,7 +300,7 @@ const DIAS = {
 };
 /* ========================================================= */
 
-const COLORES = ["var(--rojo)", "var(--salvia)", "var(--ocre)", "var(--vino)"];
+const COLORES = ["var(--rojo)", "var(--salvia)", "var(--vino)"];
 const ORDEN = CONFIG.puertas;
 const SEMANA = ["dom","lun","mar","mié","jue","vie","sáb"];
 const ICONOS = { mensaje:"💌", foto:"📸", cancion:"🎵", vale:"🎟️", reto:"🧩", pista:"🗺️" };
