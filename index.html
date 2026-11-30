@@ -241,6 +241,7 @@ const CONFIG = {
   zona: "Europe/Madrid",
   puertas: [1, 3, 5, 7, 8, 9, 12, 16, 21, 24],
   juntos: [3, 5, 7, 8, 9],
+  horas: { 3: 23 }, // puertas que no se abren hasta esa hora de su día
 };
 
 /* Tipos: mensaje · foto · cancion · vale · reto · pista
@@ -256,7 +257,7 @@ const DIAS = {
     tipo: "pista",
     titulo: "Por fin estoy aquí",
     clave: "estrecho",
-    texto: "Primera puerta dorada, y la has abierto conmigo al lado.\n\nBusca en el bolsillo pequeño de mi mochila: la Instax con carretes nuevos. Es para Tánger. Cada foto sale al momento y no hay segunda oportunidad, así que elige bien qué guardamos.",
+    texto: "Primera puerta dorada, y la has abierto conmigo al lado.\n\nBusca en mi mochila: una cámara para hacernos fotos, que si fuera por ti no nos sacaríamos ninguna. Es para Tánger. Cada foto sale al momento y no hay segunda oportunidad, así que elige bien qué guardamos.",
   },
   5: {
     tipo: "vale",
@@ -309,15 +310,17 @@ const CLAVE = "adviento-abiertas-" + CONFIG.anio;
 function hoyLocal() {
   const s = new Intl.DateTimeFormat("en-CA", { timeZone: CONFIG.zona, year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
   const [y, m, d] = s.split("-").map(Number);
-  return { y, m, d };
+  const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: CONFIG.zona, hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+  return { y, m, d, h };
 }
 const VISTA_PREVIA = location.hash === "#vista-previa";
 
 function desbloqueado(dia) {
   if (VISTA_PREVIA) return true;
-  const { y, m, d } = hoyLocal();
+  const { y, m, d, h } = hoyLocal();
   if (y > CONFIG.anio) return true;
   if (y < CONFIG.anio || m < 12) return false;
+  if (d === dia && CONFIG.horas[dia] && h < CONFIG.horas[dia]) return false;
   return d >= dia;
 }
 function esHoy(dia) {
@@ -421,6 +424,7 @@ function abrirPuerta(dia, boton) {
 function tocar(dia, boton) {
   if (!desbloqueado(dia)) {
     const n = faltan(dia);
+    if (n === 0) { avisar(`¡Paciencia! Esta se abre esta noche a las ${CONFIG.horas[dia]}:00 🎄`); return; }
     avisar(n === 1 ? "¡Paciencia! Esta se abre mañana 🎄" : `¡Paciencia! Faltan ${n} días para esta 🎄`);
     return;
   }
